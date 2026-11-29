@@ -6,6 +6,46 @@ Release notes for this project (user-facing). Versions are listed from newest to
 
 更新日志口径：一段 = 一个用户可感知的结果；不写机制与实现细节（注入、回落、渲染、状态枚举等属实现层）；同一件事只出现一次；每节 ≤ 3 条；只写用户会注意到的行为迁移，文档维护与文案微调不单列。
 
+## [1.37.0](https://github.com/getchengyoung/chengyoung/releases/tag/v1.37.0) — 2026-11-29
+
+> **中文**：**错误重试修复 + 上游安全更新同步**——错误卡片上的「重试」按钮恢复可用；同步上游多项安全加固与依赖更新；模型清单刷新更可靠，上下文窗口与视觉能力标注更准确；连接外部后端时的附件提示更清晰。
+
+### 新增
+- **工具结果图片可被 Codex 模型查看**：工具返回的图片经安全校验后转发给 Codex 模型，图片内容不再被忽略。
+- **Gemini 模型列表完整加载**：分页拉取全部可用模型，不再只显示第一页。
+
+### 变更
+- **模型上下文窗口与视觉能力标注更准确**：Ollama Cloud 模型的上下文窗口随实际部署取值，视觉能力按模型目录身份判定，压缩时机与能力提示更贴合实际。
+- **外部后端附件提示更清晰**：连接外部后端时附加非图片文件会明确提示「仅支持图片」，不再静默发送对方无法打开的本地路径。
+
+### 修复
+- **错误卡片「重试」按钮恢复可用**：此前点击重试无反应，现在能从失败处继续运行本次对话。
+- **模型清单刷新更可靠**：刷新现在等待完成再返回，刷新后新模型立即可见。
+- **仅思考无正文的回合自动恢复**：自动续跑产生正文，减少空回合。
+
+### 安全
+- **会话导入、扩展通信与终端输出多项加固**：导入会话内容校验、扩展应用代理来源校验、扩展凭据头按敏感值处理、终端输出控制字符消毒。
+- **依赖安全更新**：SQLite 组件与多个前端依赖更新至修复版本。
+
+> **English**: **Retry fix + upstream security sync** — the "Retry" button on error cards works again; multiple upstream security hardenings and dependency updates; more reliable model-list refresh and more accurate context-window / vision labels; clearer attachment feedback when connected to an external backend.
+
+### Added
+- **Tool-result images reach Codex models**: images returned by tools are forwarded to Codex models after safety checks, instead of being ignored.
+- **Full Gemini model list**: all available models are fetched across pages, not just the first page.
+
+### Changed
+- **More accurate context-window and vision labels**: Ollama Cloud models take their context window from the actual deployment, and vision capability is resolved by catalog identity, so compression timing and capability hints match reality.
+- **Clearer external-backend attachment feedback**: attaching a non-image file while connected to an external backend now shows an "images only" notice instead of silently sending a local path the backend cannot open.
+
+### Fixed
+- **"Retry" on error cards works again**: clicking Retry previously did nothing; it now resumes the conversation from the point of failure.
+- **More reliable model-list refresh**: a refresh now waits for completion before returning, so new models are visible immediately afterward.
+- **Thinking-only turns recover automatically**: turns that produced only thinking now continue to a visible reply, reducing empty turns.
+
+### Security
+- **Hardened session import, extension communication, and terminal output**: imported-session content validation, extension app-proxy origin checks, extension credential headers treated as secrets, and terminal control-character sanitization.
+- **Dependency security updates**: SQLite components and several frontend dependencies updated to fixed versions.
+
 ## [1.36.0](https://github.com/getchengyoung/chengyoung/releases/tag/v1.36.0) — 2026-11-25
 
 > **中文**：**更新链路境内兜底**——检查更新在 GitHub 不可达时自动改用境内镜像；更新失败时提供官网手动下载入口。
