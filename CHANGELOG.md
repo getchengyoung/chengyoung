@@ -6,6 +6,36 @@ Release notes for this project (user-facing). Versions are listed from newest to
 
 更新日志口径：一段 = 一个用户可感知的结果；不写机制与实现细节（注入、回落、渲染、状态枚举等属实现层）；同一件事只出现一次；每节 ≤ 3 条；只写用户会注意到的行为迁移，文档维护与文案微调不单列。
 
+## [1.38.0](https://github.com/getchengyoung/chengyoung/releases/tag/v1.38.0) — 2026-12-03
+
+> **中文**：**命令行长任务可观察**——命令行运行任务时现在会实时显示进度（思考中 / 正文生成中 / 已用时间），长时间无输出不再被误判为卡死；提示词文件读取失败时给出具体路径与原因。
+
+### 新增
+- **命令行进度显示**：非交互运行且文本输出模式时，进度实时显示在 stderr（模型开始思考、正文开始产出、每 15 秒的累计字符数与已用时间）；正文输出（stdout）保持不变，重定向与管道用法不受影响。设环境变量 `GOOSE_CLI_NO_PROGRESS` 可关闭。
+
+### 修复
+- **提示词文件读取失败诊断更明确**：`-i` 指定的文件读不到时显示尝试的路径与真实原因；Windows 文件名编码问题（错误 123）给出改用 ASCII 路径或标准输入（`-i -`）的指引，不再一律误报「文件不存在」。
+
+> **English**: **Observable long-running CLI tasks** — command-line runs now report live progress (thinking / generating / elapsed time), so long silent stretches are no longer mistaken for a hang; instruction-file read failures now show the exact path and cause.
+
+### Added
+- **CLI progress reporting**: non-interactive runs in text output mode now report progress on stderr (model started thinking, response text started, cumulative characters and elapsed time every 15 seconds); stdout output is unchanged, so redirection and pipes keep working. Set `GOOSE_CLI_NO_PROGRESS` to disable.
+
+### Fixed
+- **Clearer instruction-file read diagnostics**: when the file given to `-i` cannot be read, the attempted path and the real cause are shown; Windows file-name encoding issues (error 123) get guidance to use an ASCII path or stdin (`-i -`), instead of a misleading "file not found".
+
+## [1.37.1](https://github.com/getchengyoung/chengyoung/releases/tag/v1.37.1) — 2026-12-03
+
+> **中文**：**修复长回复中途断流**——部分模型供应商的较长回复（如连续章节创作）此前会在生成途中中断并报网络错误，现在能完整生成。
+
+### 修复
+- **长回复不再中途断流**：修复部分供应商较长回复在生成途中被截断、报「网络错误」的问题，连续创作可完整产出。
+
+> **English**: **Fix mid-stream truncation of long replies** — longer replies from some providers (e.g. consecutive chapter writing) previously aborted mid-generation with a network error; they now complete.
+
+### Fixed
+- **Long replies no longer abort mid-stream**: fixed longer replies from some providers being truncated mid-generation with a network error; continuous writing now completes.
+
 ## [1.37.0](https://github.com/getchengyoung/chengyoung/releases/tag/v1.37.0) — 2026-11-29
 
 > **中文**：**错误重试修复 + 上游安全更新同步**——错误卡片上的「重试」按钮恢复可用；同步上游多项安全加固与依赖更新；模型清单刷新更可靠，上下文窗口与视觉能力标注更准确；连接外部后端时的附件提示更清晰。
