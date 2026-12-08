@@ -6,6 +6,59 @@ Release notes for this project (user-facing). Versions are listed from newest to
 
 更新日志口径：一段 = 一个用户可感知的结果；不写机制与实现细节（注入、回落、渲染、状态枚举等属实现层）；同一件事只出现一次；每节 ≤ 3 条；只写用户会注意到的行为迁移，文档维护与文案微调不单列。
 
+## [1.39.0](https://github.com/getchengyoung/chengyoung/releases/tag/v1.39.0) — 2026-12-08
+
+> **中文**：**上游同步（v1.62.0）与依赖安全清零**——Perplexity 接入 Agent API 并带来全新模型目录；模型能力标注与思考档位菜单更贴合各供应商实际能力；输出被截断时的提示区分「部分输出 / 空回复 / 仅思考」三种情形；修复恢复会话、长回复、工具错误保留等多处问题；依赖安全通告全部清零。
+
+### 新增
+- **Perplexity 迁移到 Agent API**：模型目录全面更新（Claude 5.x / GPT-6 系列 / Gemini 4 系列 / Grok 4.x 等），支持按供应商原生档位映射思考等级。
+- **输出 token 上限分型提示**：生成被截断时按「部分输出 / 无内容 / 仅思考后中止」三种情形给出对应的说明与继续方式。
+- **命令行会话等待输入时向系统报告状态**（任务栏可见「等待输入」），并对 Windows 命名管道输入做了健壮性处理。
+
+### 变更
+- **模型目录数据刷新**：新增一批模型，上下文窗口与思考能力标注更准确（含 Perplexity 目录身份下的推理判定）。
+- **思考档位菜单按供应商能力呈现**：由供应商原生映射档位的模型（如 Z.AI、Perplexity）展示其真实支持的档位集合。
+- **OpenAI Daybreak 访问程序**：账号启用该访问程序（Cyber）时，模型配置按其口径应用。
+
+### 修复
+- **恢复会话尊重「已禁用」的扩展**：CLI 恢复会话时被禁用扩展的工具不再出现。
+- **会话重载保留工具错误**：带错误的工具调用在重新打开会话后不再丢失错误信息。
+- **ACP 会话信息上报活动运行**：集成方可通过 session info 看到每个会话当前是否有活动运行。
+- **Google 与 OpenAI 输出上限处理**：分别修正 output-token 上限停止与 reasoning token 计入口径。
+- **提示文件不再重复加载祖先目录内容**：兄弟子目录共享的父级提示与全局提示在工作目录内时不再被重复注入。
+- **长 shell 输出实时限流**：截屏式 shell 捕获的内存占用改为实时受限，避免大输出占满内存。
+- **GCP 凭据刷新保留所选 ADC 来源**；Groq 已下线模型从目录剔除并切换默认模型。
+
+### 安全
+- **MCP 应用代理的密钥比较改为常量时间**（防时序侧信道）。
+- **打开/派生会话不再重渲染已存储的工作流模板**（补齐上游同类安全修复——此前判定有误，本批更正）。
+- **依赖安全更新**：cookie、curve25519-dalek、serde_json、url、pin-project-lite 全部升至修复版本，未登记安全通告清零。
+
+> **English**: **Upstream sync (v1.62.0) with a clean dependency-audit slate** — Perplexity moves to the Agent API with a fully refreshed model catalog; capability labels and thinking-effort menus now match each provider's real abilities; output-truncation notices distinguish partial / empty / reasoning-only; multiple fixes around session resume, long replies, and tool-error retention; every open dependency advisory is now closed.
+
+### Added
+- **Perplexity on the Agent API**: a refreshed catalog (Claude 5.x / GPT-6 family / Gemini 4 / Grok 4.x …) with native thinking-effort level mapping.
+- **Typed output-token-limit notices**: truncation now explains whether it was partial output, no content, or reasoning that consumed the budget.
+- **CLI reports "waiting for input" status** to the OS while an elicitation is pending, with hardened Windows named-pipe input handling.
+
+### Changed
+- **Model catalog refreshed**: new models plus more accurate context-window and thinking-capability labels (including catalog-identity reasoning detection for Perplexity).
+- **Thinking-effort menus follow provider abilities**: providers that natively map effort levels (Z.AI, Perplexity) show their real option sets.
+
+### Fixed
+- **Session resume honors disabled extensions**: tools from disabled extensions no longer appear when resuming in the CLI.
+- **Tool errors survive session reloads**: failed tool calls keep their error information when a session is reopened.
+- **ACP session info reports the active run**: integrations can see per-session active-run state.
+- **Google and OpenAI output-limit handling**: output-token-limit stops (Google) and reasoning-token accounting (OpenAI) corrected.
+- **Hint files no longer reload ancestor content**: shared parent hints across sibling subdirectories and global hints inside the working directory are not injected twice.
+- **Bounded memory for shell capture**: real-time capture memory capping prevents large outputs from exhausting memory.
+- **GCP credential refresh preserves the selected ADC source**; shut-down Groq models dropped with a new default.
+
+### Security
+- **MCP app proxy secret comparison is now constant-time** (timing side-channel hardening).
+- **Load/fork no longer re-render stored recipe templates** (completing an upstream security fix that a previous sync had misjudged as not applicable).
+- **Dependency security updates**: cookie, curve25519-dalek, serde_json, url, and pin-project-lite all moved to fixed versions — no unregistered advisories remain.
+
 ## [1.38.0](https://github.com/getchengyoung/chengyoung/releases/tag/v1.38.0) — 2026-12-03
 
 > **中文**：**命令行长任务可观察**——命令行运行任务时现在会实时显示进度（思考中 / 正文生成中 / 已用时间），长时间无输出不再被误判为卡死；提示词文件读取失败时给出具体路径与原因。
