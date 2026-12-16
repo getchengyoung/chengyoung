@@ -37,7 +37,7 @@ ChengYoung is a general-purpose **desktop** AI agent that runs on your own compu
 3. On first launch, download a local model under *Settings → Models*, or configure a cloud provider before you start
 
 - Checksums: `SHA256SUMS.txt` in the same release
-- In-app updates: *Settings → About ChengYoung → Check for updates* (the app periodically checks and downloads by default; **installation asks for confirmation**; installers are minisign-verified and rejected on signature mismatch)
+- In-app updates: *Settings → App → Updates* (the app **checks every 4 hours by default** and downloads in the background; the downloaded update is **installed automatically when you exit** — turn off "Automatically check for updates" or "Disable automatic update downloads" on that page; installers are minisign-verified and rejected on signature mismatch)
 - ⚠️ Fully quit the app (including the tray icon) before running an installer manually — a running app keeps the files locked, and you may see a “cannot write” error or be asked to restart.
 
 ## Key features
@@ -65,7 +65,7 @@ ChengYoung is a general-purpose **desktop** AI agent that runs on your own compu
 - **No usage data is collected or uploaded**: the app does not include telemetry, device fingerprinting, or crash reporting.
 - **What leaves your machine** — only when you actively go online, or when a capability you enabled makes a request:
   1. Download a local model (Hugging Face or ModelScope; user-initiated) — download only, nothing from your sessions is uploaded
-  2. Check for or download updates (the official release source, falling back to its in-China mirror; the app **periodically checks and downloads by default**, which can be turned off in Settings → About ChengYoung) — the check fetches only the version manifest plus the connection metadata any web request carries; nothing from your machine is uploaded
+  2. Check for or download updates (the official release source, falling back to its in-China mirror when unreachable; the app **checks every 4 hours by default, downloads in the background, and installs on exit** — each can be turned off under Settings → App → Updates) — the check fetches only the version manifest plus the connection metadata any web request carries; nothing from your machine is uploaded
   3. Use the cloud model or speech-to-text provider you configured — prompts, context, attachments and audio are sent to that provider
   4. Call a third-party extension (MCP server) you installed — its network behaviour is decided by that extension
   5. Open a web page (the embedded browser panel, or Agent browser control) — the request, and any form you submit, goes to that site
