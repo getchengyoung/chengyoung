@@ -2,7 +2,7 @@
 
 # ChengYoung
 
-**Local-first desktop AI agent — ready out of the box, and your data never leaves your machine**
+**Local-first desktop AI agent — ready out of the box, zero telemetry, and your data stays on your device by default**
 
 <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"></a>
 <a href="https://github.com/getchengyoung/chengyoung/releases/latest"><img src="https://img.shields.io/github/v/release/getchengyoung/chengyoung?label=latest%20release" alt="Latest release"></a>
@@ -44,7 +44,7 @@ ChengYoung is a general-purpose **desktop** AI agent that runs on your own compu
 
 | Area | What you get |
 | --- | --- |
-| Local models | Search and download GGUF models from Hugging Face in-app, with GPU (Vulkan) acceleration; **models are not bundled**, and their licenses are governed by each model page (e.g. Qwen2.5 is Apache-2.0, the Gemma family follows the Google Gemma Terms) — please check before downloading whether a model fits your use case |
+| Local models | Search and download GGUF models from Hugging Face or ModelScope in-app, with GPU (Vulkan) acceleration; **models are not bundled**, and their licenses are governed by each model page (e.g. Qwen2.5 is Apache-2.0, the Gemma family follows the Google Gemma Terms) — please check before downloading whether a model fits your use case |
 | Cloud models | Bring your own API key for Anthropic, OpenAI, Google, OpenRouter, Ollama and more |
 | Sessions | History, rename, pin, export, archive, one-click **copy as Markdown** for sharing, and branch a new session from any message; very long sessions load the latest 100 messages first (older history expands on demand, Ctrl+F searches everything), and messages send instantly — the session is created in the background with your draft kept on failure |
 | **Screenshot Ask** | Press Ctrl+Alt+A anywhere, select any region on a full-screen snapshot, and the screenshot goes straight into the input box — with three one-tap prompts (extract text / translate / solve). Screenshots are processed in memory only: never saved to disk, never uploaded. The shortcut is remappable or can be disabled in Settings |
@@ -63,12 +63,13 @@ ChengYoung is a general-purpose **desktop** AI agent that runs on your own compu
 ## Privacy and network access
 
 - **No usage data is collected or uploaded**: the app does not include telemetry, device fingerprinting, or crash reporting.
-- The app goes online in the following cases:
-  1. Download local models (Hugging Face; user-initiated)
-  2. Check for or download updates (GitHub Releases; the app **periodically checks and downloads by default**, which can be turned off in Settings → About ChengYoung)
-  3. Call the APIs of the model or speech-to-text providers you configured (user-initiated)
-- **About automatic checks**: the check request only fetches the version manifest from GitHub Releases and never uploads anything from your machine; once downloaded you are notified and **installation asks for confirmation**.
-- Sessions and settings live on your machine in `%APPDATA%\ChengYoung\` (from 1.13.0, the first launch copies data from the legacy `%APPDATA%\Block\goose\` directory to the new one; the old directory is left untouched, so coexisting with the original Goose is safe. You can also override the data root with the `GOOSE_PATH_ROOT` environment variable).
+- **What leaves your machine** — only when you actively go online, or when a capability you enabled makes a request:
+  1. Download a local model (Hugging Face or ModelScope; user-initiated) — download only, nothing from your sessions is uploaded
+  2. Check for or download updates (GitHub Releases, falling back to the in-China mirror `dl.chengyoung.cn`; the app **periodically checks and downloads by default**, which can be turned off in Settings → About ChengYoung) — the check fetches only the version manifest plus the connection metadata any web request carries; nothing from your machine is uploaded
+  3. Use the cloud model or speech-to-text provider you configured — prompts, context, attachments and audio are sent to that provider
+  4. Call a third-party extension (MCP server) you installed — its network behaviour is decided by that extension
+  5. Open a web page (the embedded browser panel, or Agent browser control) — the request, and any form you submit, goes to that site
+- **Stays local**: sessions, settings and model files live on your machine in `%APPDATA%\ChengYoung\` (from 1.13.0, the first launch copies data from the legacy `%APPDATA%\Block\goose\` directory to the new one; the old directory is left untouched, so coexisting with the original Goose is safe). You can also override the data root with the `GOOSE_PATH_ROOT` environment variable. Screenshots are processed in memory only and never written to disk.
 - **Verify it yourself**: when none of the above is happening, watch the app's network activity with Windows Resource Monitor or Process Monitor — no outbound connections should appear.
 
 ## Requirements
@@ -81,7 +82,7 @@ ChengYoung is a general-purpose **desktop** AI agent that runs on your own compu
 ## Verify the download
 
 ```powershell
-# Replace <version> with the version in the file name you downloaded (for example, ChengYoung_1.39.0_x64-setup.exe)
+# Replace <version> with the version in the file name you downloaded (for example, ChengYoung_1.35.0_x64-setup.exe)
 certutil -hashfile ChengYoung_<version>_x64-setup.exe SHA256
 ```
 
@@ -89,7 +90,7 @@ Compare the resulting hash with `SHA256SUMS.txt` from the same release. In-app u
 
 ## FAQ
 
-- **Does the automatic update check upload my data?** No. The check only fetches the version manifest from GitHub Releases and never uploads anything from your machine; both the check and the download can be turned off in Settings.
+- **Does the automatic update check upload my data?** No. The check only fetches the version manifest (GitHub Releases, or the in-China mirror) and never uploads anything from your machine; both the check and the download can be turned off in Settings.
 - **Will it conflict with the original Goose if both are installed?** No. ChengYoung 1.13.0+ uses its own data directory (`%APPDATA%\ChengYoung\`); the first launch copies legacy data over and the original Goose's directory is left untouched.
 - **Will my old sessions survive the upgrade?** Yes. Legacy data is copied in full to the new directory — session history and configuration are preserved as-is.
 
@@ -106,4 +107,4 @@ Compare the resulting hash with `SHA256SUMS.txt` from the same release. In-app u
 - **Notice of modifications** (Apache-2.0 §4): this distribution modifies upstream Goose as follows: (1) the Electron desktop runtime is replaced by a Tauri 2 shell; (2) an isolated browser panel and Agent browser control are added; (3) default configuration and security policies are adjusted (update signature verification, branded data directory, etc.). Unmodified parts stay identical to upstream.
 - Distributed under the Apache License 2.0; **LICENSE**, **NOTICE**, and **THIRD_PARTY_NOTICES** (the exhaustive third-party license list) ship with the installer (installed under the application's `resources/` directory) and include upstream attribution and third-party notices.
 - Only prebuilt binaries are published here; **no source code is provided**. Names such as "Goose" appear for attribution only and remain the property of their respective owners.
-- Local models are fetched from Hugging Face by the app and are **not redistributed** here; each model's license is governed by its model page (for example Qwen2.5 is Apache-2.0, while the Gemma family follows the Google Gemma Terms).
+- Local models are fetched from Hugging Face or ModelScope by the app and are **not redistributed** here; each model's license is governed by its model page (for example Qwen2.5 is Apache-2.0, while the Gemma family follows the Google Gemma Terms).
