@@ -65,7 +65,7 @@ ChengYoung is a general-purpose **desktop** AI agent that runs on your own compu
 - **No usage data is collected or uploaded**: the app does not include telemetry, device fingerprinting, or crash reporting.
 - **What leaves your machine** — only when you actively go online, or when a capability you enabled makes a request:
   1. Download a local model (Hugging Face or ModelScope; user-initiated) — download only, nothing from your sessions is uploaded
-  2. Check for or download updates (GitHub Releases, falling back to the in-China mirror `dl.chengyoung.cn`; the app **periodically checks and downloads by default**, which can be turned off in Settings → About ChengYoung) — the check fetches only the version manifest plus the connection metadata any web request carries; nothing from your machine is uploaded
+  2. Check for or download updates (the official release source, falling back to its in-China mirror; the app **periodically checks and downloads by default**, which can be turned off in Settings → About ChengYoung) — the check fetches only the version manifest plus the connection metadata any web request carries; nothing from your machine is uploaded
   3. Use the cloud model or speech-to-text provider you configured — prompts, context, attachments and audio are sent to that provider
   4. Call a third-party extension (MCP server) you installed — its network behaviour is decided by that extension
   5. Open a web page (the embedded browser panel, or Agent browser control) — the request, and any form you submit, goes to that site
@@ -90,7 +90,7 @@ Compare the resulting hash with `SHA256SUMS.txt` from the same release. In-app u
 
 ## FAQ
 
-- **Does the automatic update check upload my data?** No. The check only fetches the version manifest (GitHub Releases, or the in-China mirror) and never uploads anything from your machine; both the check and the download can be turned off in Settings.
+- **Does the automatic update check upload my data?** No. The check only fetches the version manifest (from the official release source or its in-China mirror) and never uploads anything from your machine; both the check and the download can be turned off in Settings.
 - **Will it conflict with the original Goose if both are installed?** No. ChengYoung 1.13.0+ uses its own data directory (`%APPDATA%\ChengYoung\`); the first launch copies legacy data over and the original Goose's directory is left untouched.
 - **Will my old sessions survive the upgrade?** Yes. Legacy data is copied in full to the new directory — session history and configuration are preserved as-is.
 
