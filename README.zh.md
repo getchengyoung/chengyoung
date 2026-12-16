@@ -2,7 +2,7 @@
 
 # ChengYoung
 
-**本地优先的桌面 AI 智能体——开箱即用、数据不出本机**
+**本地优先的桌面 AI 智能体——开箱即用、零遥测，数据默认留在本机**
 
 <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"></a>
 <a href="https://github.com/getchengyoung/chengyoung/releases/latest"><img src="https://img.shields.io/github/v/release/getchengyoung/chengyoung?label=latest%20release" alt="Latest release"></a>
@@ -47,7 +47,7 @@ ChengYoung 是一款运行在本机的通用桌面 AI 智能体应用，可用�
 
 | 能力 | 说明 |
 | --- | --- |
-| 本地模型 | 应用内搜索和下载 Hugging Face 上的 GGUF 模型，支持 GPU（Vulkan）加速；**模型不随安装包分发**，许可以各模型页为准（Qwen2.5 为 Apache-2.0，Gemma 系列遵循 Google Gemma Terms），下载前请确认是否符合你的使用场景 |
+| 本地模型 | 应用内搜索和下载 Hugging Face 或 ModelScope 上的 GGUF 模型，支持 GPU（Vulkan）加速；**模型不随安装包分发**，许可以各模型页为准（Qwen2.5 为 Apache-2.0，Gemma 系列遵循 Google Gemma Terms），下载前请确认是否符合你的使用场景 |
 | 云端模型 | 自备 API Key 接入 Anthropic、OpenAI、Google、OpenRouter、Ollama 等提供商；火山引擎 Coding Plan 订阅选 `volcengine-coding-plan` 模板，模型 ID 填聚合入口 `ark-code-latest`（由火山路由到实际模型） |
 | 会话 | 支持会话历史、重命名、置顶、导出、归档、一键复制为 Markdown 分享，以及从任意消息派生新会话；超长会话默认加载最近 100 条消息（更早历史一键展开，Ctrl+F 全文搜索），发送消息即刻响应（会话在后台创建，失败时保留草稿可重试） |
 | **语音输入（听写）** | 按住说话，转成文字填入输入框：本地 Whisper **完全离线转写**（零联网），或接入 OpenAI / Groq / ElevenLabs 云端转写；转写语言可在设置中指定 |
@@ -65,12 +65,13 @@ ChengYoung 是一款运行在本机的通用桌面 AI 智能体应用，可用�
 ## 隐私与联网
 
 - **不收集、不上传任何使用数据**：不包含遥测、设备指纹或崩溃上报功能。
-- 应用会在以下情况联网：
-  1. 下载本地模型（Hugging Face，用户主动）
-  2. 检查 / 下载更新（GitHub Releases；应用默认**定期自动检查并自动下载**，可在设置 → 关于 ChengYoung 中关闭）
-  3. 调用你自行配置的模型或语音转写服务 API（用户主动）
-- **自动检查更新补充**：检查请求只从 GitHub Releases 拉取版本清单，不上传任何本机数据；下载完成后会通知你，**安装前会再次确认**。
-- 会话与设置保存在本机 `%APPDATA%\ChengYoung\` 目录（1.13.0 起首次启动会把旧版位于 `%APPDATA%\Block\goose\` 的数据自动复制到新目录，旧目录保留不动——与原版 Goose 并装互不影响；也可用环境变量 `GOOSE_PATH_ROOT` 自行指定数据根）。
+- **会离开本机的内容**——只在你主动联网、或你启用的能力发起请求时发生：
+  1. 下载本地模型（Hugging Face / ModelScope，用户主动）——只下载，不上传任何会话内容
+  2. 检查 / 下载更新（GitHub Releases，不可达时走境内镜像 `dl.chengyoung.cn`；应用默认**定期自动检查并自动下载**，可在设置 → 关于 ChengYoung 中关闭）——只拉取版本清单，以及任何网络请求都会带的常规连接信息，不上传任何本机数据
+  3. 调用你自行配置的云端模型或语音转写服务——提示词、上下文、附件与音频会发送到该提供商
+  4. 调用你安装的第三方扩展（MCP 服务器）——其网络行为由该扩展决定
+  5. 打开网页（内嵌浏览器面板或 Agent 浏览器控制）——请求与你提交的表单会发往该网站
+- **留在本机的内容**：会话、设置与模型文件保存在本机 `%APPDATA%\ChengYoung\` 目录（1.13.0 起首次启动会把旧版位于 `%APPDATA%\Block\goose\` 的数据自动复制到新目录，旧目录保留不动——与原版 Goose 并装互不影响；也可用环境变量 `GOOSE_PATH_ROOT` 自行指定数据根）。截屏仅在内存中处理，不写入磁盘。
 - **自行验证**：在未执行上述操作时，可以用 Windows「资源监视器」或 Process Monitor（Procmon）观察应用的网络活动——不应出现任何出站连接。
 
 ## 环境要求
@@ -83,7 +84,7 @@ ChengYoung 是一款运行在本机的通用桌面 AI 智能体应用，可用�
 ## 校验下载
 
 ```powershell
-# 把 <版本号> 换成实际下载的文件名中的版本号（例如 ChengYoung_1.39.0_x64-setup.exe）
+# 把 <版本号> 换成实际下载的文件名中的版本号（例如 ChengYoung_1.35.0_x64-setup.exe）
 certutil -hashfile ChengYoung_<版本号>_x64-setup.exe SHA256
 ```
 
@@ -91,7 +92,7 @@ certutil -hashfile ChengYoung_<版本号>_x64-setup.exe SHA256
 
 ## 常见问题
 
-- **自动检查更新会上传我的数据吗？** 不会。检查请求只从 GitHub Releases 拉取版本清单，不上传任何本机数据；检查和下载均可在设置中关闭。
+- **自动检查更新会上传我的数据吗？** 不会。检查请求只从 GitHub Releases（或境内镜像）拉取版本清单，不上传任何本机数据；检查和下载均可在设置中关闭。
 - **同时安装原版 Goose 会冲突吗？** 不会。ChengYoung 1.13.0 起使用独立数据目录（`%APPDATA%\ChengYoung\`），首次启动会复制旧数据，原版 Goose 的目录保留不动。
 - **旧会话会丢失吗？** 不会。旧数据会完整复制到新目录，会话历史和配置保持不变。
 
@@ -109,7 +110,7 @@ certutil -hashfile ChengYoung_<版本号>_x64-setup.exe SHA256
 - **修改声明**（Apache-2.0 第 4 节）：本发行版对上游 Goose 做了以下层面的修改：(1) 以 Tauri 2 外壳替代 Electron 桌面运行时；(2) 新增浏览器隔离面板与 Agent 浏览器控制功能；(3) 调整默认配置与安全策略（更新签名校验、数据目录品牌化等）。未修改的部分与上游保持一致。
 - 分发遵循 Apache License 2.0；**LICENSE**、**NOTICE** 与 **THIRD_PARTY_NOTICES**（穷举第三方许可清单）随安装包分发（安装后位于应用目录的 `resources/` 下，含上游署名与第三方组件声明）。
 - 本仓库发布的是**编译产物，不提供源代码**；文中出现的 “Goose” 等名称仅用于说明来源，相关商标归其权利人所有。
-- 本地模型由应用从 Hugging Face 获取，**不随本发行版分发**；模型的许可以其**模型页**为准（例如 Qwen2.5 为 Apache-2.0，Gemma 系列遵循 Google Gemma Terms）。
+- 本地模型由应用从 Hugging Face 或 ModelScope 获取，**不随本发行版分发**；模型的许可以其**模型页**为准（例如 Qwen2.5 为 Apache-2.0，Gemma 系列遵循 Google Gemma Terms）。
 
 
 ---
